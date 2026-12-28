@@ -5171,7 +5171,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-依赖：pin-project-lite 0.2.17
+依赖：pin-project-lite 0.2.19
 许可证：Apache-2.0 OR MIT
 来源：https://github.com/taiki-e/pin-project-lite
 
@@ -6234,7 +6234,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-依赖：serde 1.0.229
+依赖：serde 1.0.230
 许可证：MIT OR Apache-2.0
 来源：https://github.com/serde-rs/serde
 
@@ -6442,7 +6442,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-依赖：serde_core 1.0.229
+依赖：serde_core 1.0.230
 许可证：MIT OR Apache-2.0
 来源：https://github.com/serde-rs/serde
 
@@ -6650,7 +6650,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-依赖：serde_derive 1.0.229
+依赖：serde_derive 1.0.230
 许可证：MIT OR Apache-2.0
 来源：https://github.com/serde-rs/serde
 
@@ -6858,7 +6858,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ========================================================================
-依赖：serde_json 1.0.154
+依赖：serde_json 1.0.157
 许可证：MIT OR Apache-2.0
 来源：https://github.com/serde-rs/json
 
@@ -10873,7 +10873,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-前端依赖：dompurify 3.4.17
+前端依赖：dompurify 3.5.2
 许可证：(MPL-2.0 OR Apache-2.0)
 来源：git://github.com/cure53/DOMPurify.git
 

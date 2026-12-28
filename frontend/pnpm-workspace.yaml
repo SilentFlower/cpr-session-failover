@@ -2,3 +2,9 @@ autoInstallPeers: false
 
 allowBuilds:
   '@tailwindcss/oxide': true
+
+# ESLint 依赖的版本范围仍锁定旧版，限制覆盖范围以便上游修复后移除
+overrides:
+  'micromark-extension-math>katex': 0.18.2
+  'minimatch@10': 11.0.26
+  'oxfmt>tinypool': 2.1.2
