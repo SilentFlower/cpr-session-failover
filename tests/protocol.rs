@@ -10,8 +10,9 @@ use std::{
 };
 
 use gateway_plugin_sdk::{
-    CallContext, ErrorCode, Frame, Handshake, Manifest, Message, PluginFault, Stage,
-    call::middleware::MiddlewareTransport,
+    CallContext, ErrorCode, Frame, Handshake, Manifest, Message, PROTOCOL_VERSION, PluginFault,
+    Stage,
+    call::middleware::{AccountRelation, MiddlewareTransport},
     client::{read_frame, write_frame},
 };
 use serde_json::{Value, json};
@@ -82,7 +83,7 @@ impl Host {
         host.send(
             Message::Hello {
                 handshake: Handshake {
-                    protocol_version: 7,
+                    protocol_version: PROTOCOL_VERSION,
                     artifact_sha256: "a".repeat(64),
                     plugin_id: manifest.plugin_id().unwrap(),
                     instance_id: "test_instance".into(),
@@ -98,7 +99,7 @@ impl Host {
         assert!(matches!(
             host.read().await.message,
             Message::Ready {
-                protocol_version: 7,
+                protocol_version: PROTOCOL_VERSION,
                 ..
             }
         ));
@@ -400,7 +401,17 @@ impl Host {
         } else {
             json!({"runtime":{"account_affinity":"preferred","max_waiting_per_account":10,"account_queue_timeout_seconds":20,"switch_account_on_queue_failure":self.host_queue_failover},"fast_mode":"default","client_limits":{},"timeout_ms":null})
         };
-        let mut params = json!({"settings_sources":{},"settings":settings,"request_id":request,"client_key_id":"key_test","account_group_ids":[],"mount":if attempt {"attempt"} else {"request"},"attempt_index":if attempt {Some(1)} else {None},"operation":"generate","protocol":"openai","endpoint":"/v1/responses","transport":transport,"provider":if attempt {Some("openai")} else {None},"model":"test-model","account_id":if attempt {Some("B")} else {None},"headers":[]});
+        let mut params = json!({
+            "settings_sources": {}, "settings": settings, "request_id": request,
+            "client_key_id": "key_test", "account_group_ids": [],
+            "mount": if attempt { "attempt" } else { "request" },
+            "attempt_index": attempt.then_some(1),
+            "operation": "generate", "protocol": "openai", "endpoint": "/v1/responses",
+            "transport": transport, "provider": attempt.then_some("openai"), "model": "test-model",
+            "account_id": attempt.then_some("B"),
+            "account_relation": if attempt { AccountRelation::Different } else { AccountRelation::Unknown },
+            "headers": []
+        });
         // 省略正文的 attempt 只有元数据，原文仍由宿主持有
         let payload = if attempt {
             params["body_omitted"] = json!(true);
@@ -607,6 +618,7 @@ async fn migration_records_actual_admission_and_survives_restart() {
     assert_eq!(record["outcome"], "succeeded");
     assert_eq!(record["accountSelectionWaitMs"], 1110);
     assert_eq!(record["accountQueueWaitMs"], 1050);
+    let decision_at = record["decisionAtMs"].as_u64().unwrap();
     let state = host.state.clone();
     let version = host.version;
     host.stop().await;
@@ -627,6 +639,11 @@ async fn migration_records_actual_admission_and_survives_restart() {
     let (_, payload) = restarted.result(60).await;
     let command: Value = serde_json::from_slice(&payload).unwrap();
     let history: Value = serde_json::from_str(command["stdout"].as_str().unwrap()).unwrap();
+    assert_eq!(
+        history["records"][0]["requestId"], "req_one",
+        "重启后应读回原切换记录，查询截止时间 {}，记录时间 {}，分页信息 {}",
+        history["asOf"], decision_at, history["pagination"]
+    );
     assert_eq!(history["records"][0]["bindingChanged"], true);
     assert_eq!(history["records"][0]["fromAccountName"], "账号 A");
     assert_eq!(history["records"][0]["actualAccountName"], "账号 B");

@@ -49,7 +49,7 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "cpr-session-failover"
-version = "0.4.8"
+version = "0.4.9"
 dependencies = [
  "form_urlencoded",
  "gateway-plugin-sdk",
@@ -167,14 +167,16 @@ dependencies = [
 [[package]]
 name = "gateway-plugin-sdk"
 version = "0.1.0"
-source = "git+https://github.com/zyycn/codex-proxy-rs.git?rev=75d0d0e0f8792007d00459648dfd17655aa8a8c5#75d0d0e0f8792007d00459648dfd17655aa8a8c5"
+source = "git+https://github.com/zyycn/codex-proxy-rs.git?rev=e110812fe1b6726459ce709ec11e7cb4f59c9643#e110812fe1b6726459ce709ec11e7cb4f59c9643"
 dependencies = [
  "base64",
+ "bytes",
  "semver",
  "serde",
  "serde_json",
  "thiserror",
  "tokio",
+ "tracing",
 ]
 
 [[package]]
@@ -500,6 +502,22 @@ dependencies = [
  "quote",
  "syn",
 ]
+
+[[package]]
+name = "tracing"
+version = "0.1.45"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
+dependencies = [
+ "pin-project-lite",
+ "tracing-core",
+]
+
+[[package]]
+name = "tracing-core"
+version = "0.1.37"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
 name = "typed-path"

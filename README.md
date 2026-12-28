@@ -6,7 +6,7 @@
 
 ## 安装
 
-要求 CPR **>=3.56.0**，发行包提供 Linux x86_64 版本，运行环境需 glibc >=2.34
+要求 CPR `>=3.70.0, <4.0.0`，发行包提供 Linux x86_64 版本，运行环境需 glibc >=2.34
 
 1. 打开 CPR「插件管理」→「安装」→「GitHub」
 2. 仓库填写 `SilentFlower/cpr-session-failover`，选择稳定版附件
@@ -18,7 +18,9 @@
 
 插件在带显式会话身份的原生 Responses 请求中启用请求级严格绑定，在 OpenAI 候选账号间调度。Chat Completions、Messages 和 GenAI 沿用宿主调度。默认作用范围覆盖所有 Key，可在「高级设置」收窄到指定 Key、分组或模型。请求中间件、attempt 和账号调度须使用相同范围
 
-CPR 3.56.1 上，非流式 HTTP Responses 请求搭配实际使用 WebSocket 的上游时，可能返回 HTTP 500。该场景可将 Responses API Key 账号的传输设为 HTTP。详见[验证记录](docs/validation.md)
+**宿主升级**　CPR 3.69.0 请使用 [v0.4.8](https://github.com/SilentFlower/cpr-session-failover/releases/tag/v0.4.8)。升级至 CPR 3.70.0 后，在原实例切换至 v0.4.9，确认插件运行正常再恢复流量。与账号降智检测 v3.7.2 共用时，请关闭降智检测的“账号调度”绑定，由会话排队迁移保留原有调度范围
+
+非流式 HTTP Responses 请求走 WebSocket 上游时，宿主在处理含空白的 JSON 事件时可能返回 500。受影响的 API Key 账号可改用 HTTP 上游，或由客户端使用流式响应。详见[验证记录](docs/validation.md)
 
 升级保留现有配置，已保存的 5 秒不会被覆盖。要采用 15 秒，在扩展页的「插件设置」中修改迁移等待阈值并保存
 

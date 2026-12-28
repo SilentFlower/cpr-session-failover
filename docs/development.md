@@ -1,6 +1,6 @@
 # 开发与构建
 
-Rust 仅通过公开 `gateway-plugin-sdk` 接入宿主，固定到 CPR v3.56.1 的提交 `75d0d0e0f8792007d00459648dfd17655aa8a8c5`
+Rust 仅通过公开 `gateway-plugin-sdk` 接入宿主，固定到 CPR v3.70.0 的提交 `e110812fe1b6726459ce709ec11e7cb4f59c9643`
 
 工具链为 Rust 1.99.1、Node.js 26.13.0 和 pnpm 12.6.0，`rust-toolchain.toml` 会选择 Rust 版本。页面使用 Vue 3 与固定发布包 `@codex-proxy/ui` v0.8.0，依赖和锁文件由 `frontend/` 管理
 
@@ -15,7 +15,7 @@ pnpm --dir frontend build
 
 ## 打包
 
-使用 CPR v3.56.1 源码构建的 `cpr-plugin` 执行以下打包命令
+使用 CPR v3.70.0 源码构建的 `cpr-plugin` 执行以下打包命令
 
 ```bash
 CPR_PLUGIN_CLI=/path/to/cpr-plugin bash scripts/package.sh

@@ -1,5 +1,13 @@
 # 验证记录
 
+## v0.4.9 与 CPR 3.70.0
+
+Linux x86_64，官方 CPR 3.69.0 升级至 3.70.0，独立 PostgreSQL 18、Redis 与回环模拟上游。用打包后的二进制通过 8 项子进程 RPC 回归。原实例的 20 秒迁移阈值和四个阶段的绑定得到保留。账号排队超时为 25 秒。用另一个会话占满已绑定账号，约 20.11 秒后备用账号接手，原请求继续执行，下一轮沿用备用账号。重启后记录显示 `bindingChanged=true` 和 `evidenceStatus=verified`
+
+**非流式 HTTP 与 WebSocket 上游组合**。在 3.69.0 和 3.70.0 上分别使用对应插件版本。启用 `attempt` 绑定时，同一结构的 WebSocket 事件采用紧凑 JSON 返回 200，加入分隔空格后出现 500 `invalid_upstream_response`。HTTP 上游、流式 HTTP 和 WebSocket 连续两轮通过。取消此绑定会影响插件功能，建议保留绑定并对受影响的账号使用 HTTP 上游
+
+## v0.4.8 的历史记录
+
 0.4.8 要求 CPR `>=3.56.0`，使用清单 v2、RPC v7、middleware v6 和 scheduler v4。Rustfmt、严格 Clippy、35 项 Rust 测试、页面 ESLint、类型检查和生产构建通过。CPR v3.56.1 的 CLI 生成 Linux x86_64 安装包，归档和包内文件摘要均已核对，包内二进制通过全部 8 项 RPC 回归
 
 最低版本 CPR 3.56.0 的官方 Linux 发行包通过安装预检、启用、四阶段绑定和历史查询。

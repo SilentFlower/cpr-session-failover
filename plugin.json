@@ -3,10 +3,10 @@
   "publisher": "silentflower",
   "name": "session-failover",
   "displayName": "会话排队迁移",
-  "version": "0.4.8",
+  "version": "0.4.9",
   "description": "严格会话绑定下限时等待、换号改绑与切换记录",
   "license": "Apache-2.0",
-  "engines": { "codex-proxy-rs": ">=3.56.0" },
+  "engines": { "codex-proxy-rs": ">=3.70.0, <4.0.0" },
   "main": "bin/cpr-session-failover",
   "runtime": "trustedProcess",
   "resources": {
@@ -19,7 +19,7 @@
   },
   "contributes": {
     "middleware": {
-      "version": 6,
+      "version": 7,
       "stages": ["request", "attempt", "websocket"],
       "inputFormats": ["openai", "websocket"],
       "outputFormats": ["openai", "websocket"],
